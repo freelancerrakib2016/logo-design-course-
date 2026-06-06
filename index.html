@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Freelancer Rakib Hasan - Logo Design Course</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#f4f7fb;
+  color:#111;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 3%;
+  background:#0f172a;
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:700;
+}
+
+.nav-links{
+  display:flex;
+  list-style:none;
+}
+
+.nav-links li a{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 15px;
+  display:block;
+}
+
+.nav-links li a:hover{
+  background:#1e293b;
+  border-radius:6px;
+}
+
+/* TITLE */
+.course-title{
+  text-align:center;
+  font-size:30px;
+  font-weight:700;
+  margin:20px 0 10px;
+  color:#0f172a;
+}
+
+/* MAIN LAYOUT */
+.course-layout{
+  display:grid;
+  grid-template-columns:260px 1.8fr 240px;
+  gap:20px;
+  padding:20px 2%;
+  align-items:stretch; /* 🔥 equal height alignment */
+}
+
+/* PLAYLIST */
+.playlist{
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  height:85vh;
+  overflow-y:auto;
+  box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.video-item{
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:10px;
+  cursor:pointer;
+  background:#f1f5f9;
+  transition:0.3s;
+}
+
+.video-item:hover{
+  background:#2563eb;
+  color:#fff;
+}
+
+.video-item.active{
+  background:#2563eb;
+  color:#fff;
+}
+
+/* VIDEO BOX (NO EXTRA GAP FIXED) */
+.video-box{
+  background:#fff;
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.08);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between; /* 🔥 removes empty bottom space feeling */
+}
+
+/* PERFECT VIDEO FIT */
+.video-wrapper{
+  width:100%;
+  aspect-ratio:16/9;   /* 🔥 BEST FIX (no empty space) */
+  background:#000;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.video-wrapper iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+/* RIGHT PANEL */
+.right-panel{
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  height:85vh;
+  box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* BUTTON */
+.next-btn{
+  margin-top:12px;
+  padding:12px 20px;
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+  <div class="logo">Freelancer - Rakib - Hasan</div>
+  <ul class="nav-links">
+    <li><a href="https://freelancerrakib2016.github.io/Graphics-Design--home-pages/" target="_blank">Home</a></li>
+    <li><a href="https://freelancerrakib2016.github.io/freelancerrakibhasan/" target="_blank">About</a></li>
+  </ul>
+</nav>
+</header>
+
+<div class="course-title">
+Logo Design Full Course Videos
+</div>
+
+<section class="course-layout">
+
+  <!-- LEFT -->
+  <div class="playlist">
+    <h3>Logo Design Playlist</h3>
+    <div id="videoList"></div>
+  </div>
+
+  <!-- MIDDLE -->
+  <div class="video-box">
+    <div class="video-wrapper">
+      <iframe id="videoFrame" allow="autoplay" allowfullscreen></iframe>
+    </div>
+    <button class="next-btn" id="nextButton">Next Video ▶</button>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <h3>Course Includes</h3>
+    <ul>
+      <li>Flyer Design</li>
+      <li>Typography</li>
+      <li>Color Theory</li>
+      <li>Layout Design</li>
+    </ul>
+  </div>
+
+</section>
+
+<script>
+
+const videoList = document.getElementById("videoList");
+const videoFrame = document.getElementById("videoFrame");
+const nextButton = document.getElementById("nextButton");
+
+const videos = [
+  { title: "Logo Design - Part 1", link: "https://drive.google.com/file/d/1AUc3GwPbNloJekM86-UeQhHlweUxwTrj/preview" },
+  { title: "Logo Design - Part 2", link: "https://drive.google.com/file/d/1adASBkhUPv3CpBKg4bGV4EsxOokKqLb_/preview" },
+  { title: "Logo Design - Part 3", link: "https://drive.google.com/file/d/1DbasacM7XyQauU6J33zpIbl07KtzmcHq/preview" },
+  { title: "Logo Design - Part 4", link: "https://drive.google.com/file/d/12QRT2WaYcthTTIQZ-oiY1sA2Vo_oRtkP/preview" },
+  { title: "Logo Design - Part 5", link: "https://drive.google.com/file/d/1WWQFV1LbgXb34NE7txJGJFe_TloGmKaZ/preview" },
+  { title: "Logo Design - Part 6", link: "https://drive.google.com/file/d/1RhWwh3flmqBhwX_1lnPhZlHMncByQ0lV/preview" },
+  { title: "Logo Design - Part 7", link: "https://drive.google.com/file/d/1r5hP7gpAZFa83hDQQLqXvqT3q8gmekJx/preview" },
+  { title: "Logo Design - Part 8", link: "https://drive.google.com/file/d/113AIZqMIxsFL1nBTnBrJwMW3UQKNcuxt/preview" },
+  { title: "Logo Design - Part 9", link: "https://drive.google.com/file/d/1cZVTvdwVuUOpb5qhn1FAU00bSszZTjci/preview" },
+  { title: "Logo Design - Part 10", link: "https://drive.google.com/file/d/1vuzWjkWgYpTQyoBICgzXTJxWe0pwmhRp/preview" }
+];
+
+let currentVideo = 0;
+
+function loadVideo(index){
+  currentVideo = index;
+  videoFrame.src = videos[index].link;
+
+  document.querySelectorAll(".video-item").forEach(el=>{
+    el.classList.remove("active");
+  });
+
+  const active = document.querySelector(`[data-index='${index}']`);
+  if(active) active.classList.add("active");
+}
+
+videos.forEach((video,index)=>{
+  const div = document.createElement("div");
+  div.className = "video-item";
+  div.innerText = video.title;
+  div.setAttribute("data-index", index);
+
+  if(index === 0) div.classList.add("active");
+
+  div.onclick = ()=> loadVideo(index);
+
+  videoList.appendChild(div);
+});
+
+loadVideo(0);
+
+nextButton.onclick = ()=>{
+  currentVideo++;
+  if(currentVideo >= videos.length) currentVideo = 0;
+  loadVideo(currentVideo);
+};
+
+</script>
+
+</body>
+</html>
